@@ -1,0 +1,28 @@
+<template>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Due Date</th>
+                <th>Done</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={tasks} for:item="task">
+                <tr key={task.Id}>
+                    <td>{task.Subject__c}</td>
+                    <td>{task.DueDate__c}</td>
+                    <td>{task.Done__c}</td>
+
+                    <td>
+                        <button data-id={task.Id} onclick={handleDone}>
+                            Выполнено
+                        </button>
+                    </td>
+                </tr>
+            </template>
+        </tbody>
+    </table>
+</template>
